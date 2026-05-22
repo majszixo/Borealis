@@ -38,4 +38,4 @@ A web application for reserving tickets for music festivals, built with ASP.NET 
 
 ## Notes
 
-Data is stored in memory — it resets on every restart. In a production environment, this would be replaced with a persistent database.
+Data is stored in memory - it resets on every restart. In a production environment, this would be replaced with a persistent database.
