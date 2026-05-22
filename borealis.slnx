@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="BorealisApp.Api/BorealisApp.Api.csproj" />
+  <Project Path="BorealisApp.Client/BorealisApp.Client.csproj" />
+</Solution>

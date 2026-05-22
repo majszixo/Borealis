@@ -1,0 +1,56 @@
+﻿@page "/"
+@inject HttpClient Http
+
+<h3>Festivals</h3>
+
+@if (events == null)
+{
+    <p>Loading...</p>
+}
+else
+{
+    <div class="card">
+        <table>
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Location</th>
+                    <th>Date</th>
+                    <th>Seats</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var ev in events)
+                {
+                    <tr>
+                        <td><strong>@ev.Name</strong></td>
+                        <td>@ev.Location</td>
+                        <td>@ev.Date.ToShortDateString()</td>
+                        <td><span class="seats-badge">@ev.AvailableSeats / @ev.TotalSeats</span></td>
+                        <td><a class="btn btn-primary" href="/reserve/@ev.Id">Reserve</a></td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}
+
+@code {
+    private List<Event>? events;
+
+    protected override async Task OnInitializedAsync()
+    {
+        events = await Http.GetFromJsonAsync<List<Event>>("api/events");
+    }
+
+    public class Event
+    {
+        public int Id { get; set; }
+        public string Name { get; set; } = "";
+        public string Location { get; set; } = "";
+        public DateTime Date { get; set; }
+        public int TotalSeats { get; set; }
+        public int AvailableSeats { get; set; }
+    }
+}

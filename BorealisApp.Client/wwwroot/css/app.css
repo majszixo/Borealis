@@ -1,0 +1,205 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: #f0f4f8;
+    color: #1a2b3c;
+}
+
+.page {
+    display: flex;
+    min-height: 100vh;
+}
+
+.sidebar {
+    width: 220px;
+    background: linear-gradient(180deg, #e8f4f8 0%, #d0e8f0 100%);
+    border-right: 1px solid #b8d8e8;
+    padding: 2rem 1rem;
+    display: flex;
+    flex-direction: column;
+}
+
+.sidebar-logo {
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: #2a7fa0;
+    letter-spacing: 0.05em;
+    margin-bottom: 0.3rem;
+}
+
+.sidebar-tagline {
+    font-size: 0.75rem;
+    color: #7aafc0;
+    margin-bottom: 2rem;
+}
+
+.nav-link {
+    display: block;
+    padding: 0.6rem 1rem;
+    color: #2a5f78;
+    text-decoration: none;
+    border-radius: 8px;
+    margin-bottom: 0.3rem;
+    font-size: 0.9rem;
+    transition: background 0.2s;
+}
+
+.nav-link:hover, .nav-link.active {
+    background: #b8d8e8;
+    color: #1a3f52;
+}
+
+.main-content {
+    flex: 1;
+    padding: 2.5rem;
+}
+
+h3 {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: #1a3f52;
+    margin-bottom: 1.5rem;
+}
+
+.card {
+    background: white;
+    border-radius: 12px;
+    border: 1px solid #d0e8f0;
+    box-shadow: 0 2px 8px rgba(42, 127, 160, 0.08);
+    overflow: hidden;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+thead {
+    background: #e8f4f8;
+}
+
+th {
+    padding: 0.9rem 1.2rem;
+    text-align: left;
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #5a8fa0;
+}
+
+td {
+    padding: 0.9rem 1.2rem;
+    border-top: 1px solid #e8f4f8;
+    font-size: 0.9rem;
+}
+
+tr:hover td {
+    background: #f5fafc;
+}
+
+.btn {
+    display: inline-block;
+    padding: 0.45rem 1.1rem;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    cursor: pointer;
+    border: none;
+    text-decoration: none;
+    transition: all 0.2s;
+}
+
+.btn-primary {
+    background: #2a7fa0;
+    color: white;
+}
+
+.btn-primary:hover {
+    background: #1a6080;
+}
+
+.btn-secondary {
+    background: #e0eef4;
+    color: #2a5f78;
+}
+
+.btn-secondary:hover {
+    background: #c8dde8;
+}
+
+.btn-danger {
+    background: #e05a5a;
+    color: white;
+}
+
+.btn-danger:hover {
+    background: #c04040;
+}
+
+.form-card {
+    background: white;
+    border-radius: 12px;
+    border: 1px solid #d0e8f0;
+    box-shadow: 0 2px 8px rgba(42, 127, 160, 0.08);
+    padding: 2rem;
+    max-width: 480px;
+}
+
+.form-label {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: #2a5f78;
+    margin-bottom: 0.4rem;
+}
+
+.form-control {
+    width: 100%;
+    padding: 0.6rem 0.9rem;
+    border: 1px solid #b8d8e8;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    background: #f8fcfe;
+    color: #1a2b3c;
+    margin-bottom: 1rem;
+    outline: none;
+    transition: border 0.2s;
+}
+
+.form-control:focus {
+    border-color: #2a7fa0;
+    background: white;
+}
+
+.event-info {
+    background: #e8f4f8;
+    border-radius: 8px;
+    padding: 1rem 1.2rem;
+    margin-bottom: 1.5rem;
+    font-size: 0.9rem;
+    color: #1a3f52;
+}
+
+.seats-badge {
+    display: inline-block;
+    background: #d0f0e0;
+    color: #1a6040;
+    border-radius: 20px;
+    padding: 0.2rem 0.7rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.text-danger {
+    color: #c04040;
+    font-size: 0.85rem;
+    margin-bottom: 1rem;
+}

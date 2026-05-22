@@ -1,0 +1,71 @@
+@page "/reserve/{EventId:int}"
+@inject HttpClient Http
+@inject NavigationManager Nav
+
+<h3>Reserve</h3>
+
+@if (ev == null)
+{
+    <p>Loading...</p>
+}
+else
+{
+    <p><strong>@ev.Name</strong> — @ev.Location, @ev.Date.ToShortDateString()</p>
+    <p>Available seats: @ev.AvailableSeats</p>
+
+    <div class="mb-3">
+        <label>Name</label>
+        <input class="form-control" @bind="name" />
+    </div>
+    <div class="mb-3">
+        <label>Email</label>
+        <input class="form-control" @bind="email" />
+    </div>
+    <div class="mb-3">
+        <label>Seats</label>
+        <input class="form-control" type="number" @bind="seats" />
+    </div>
+
+    @if (error != null)
+    {
+        <p class="text-danger">@error</p>
+    }
+
+    <button class="btn btn-primary" @onclick="Submit">Reserve</button>
+    <a href="/" class="btn btn-secondary ms-2">Back</a>
+}
+
+@code {
+    [Parameter] public int EventId { get; set; }
+
+    private Event? ev;
+    private string name = "";
+    private string email = "";
+    private int seats = 1;
+    private string? error;
+
+    protected override async Task OnInitializedAsync()
+    {
+        ev = await Http.GetFromJsonAsync<Event>($"api/events/{EventId}");
+    }
+
+    private async Task Submit()
+    {
+        var reservation = new { EventId, Name = name, Email = email, Seats = seats };
+        var response = await Http.PostAsJsonAsync("api/reservations", reservation);
+        if (response.IsSuccessStatusCode)
+            Nav.NavigateTo("/reservations");
+        else
+            error = "Reservation failed .";
+    }
+
+    public class Event
+    {
+        public int Id { get; set; }
+        public string Name { get; set; } = "";
+        public string Location { get; set; } = "";
+        public DateTime Date { get; set; }
+        public int TotalSeats { get; set; }
+        public int AvailableSeats { get; set; }
+    }
+}

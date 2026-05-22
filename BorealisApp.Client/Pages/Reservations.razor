@@ -1,0 +1,75 @@
+@page "/reservations"
+@inject HttpClient Http
+
+<h3>Reservations</h3>
+
+@if (reservations == null)
+{
+    <p>Loading...</p>
+}
+else if (!reservations.Any())
+{
+    <p>No reservations found.</p>
+}
+else
+{
+    <div class="card">
+        <table>
+            <thead>
+                <tr>
+                    <th>Id</th>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Seats</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var r in reservations)
+                {
+                    <tr>
+                        <td>#@r.Id</td>
+                        <td>@r.Name</td>
+                        <td>@r.Email</td>
+                        <td><span class="seats-badge">@r.Seats</span></td>
+                        <td><button class="btn btn-danger" @onclick="() => Delete(r.Id)">Delete</button></td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}
+
+<br />
+<a href="/" class="btn btn-secondary">Back</a>
+
+@code {
+    private List<Reservation>? reservations;
+
+    protected override async Task OnInitializedAsync()
+    {
+        await Load();
+    }
+
+    public class Reservation
+    {
+        public int Id { get; set; }
+        public int EventId { get; set; }
+        public string Name { get; set; } = "";
+        public string Email { get; set; } = "";
+        public int Seats { get; set; }
+    }
+
+    private async Task Load()
+    {
+        reservations = await Http.GetFromJsonAsync<List<Reservation>>("api/reservations");
+    }
+
+    private async Task Delete(int id)
+    {
+        await Http.DeleteAsync($"api/reservations/{id}");
+        await Load();
+    }
+
+    
+}
