@@ -4,9 +4,9 @@ A web application for reserving tickets for music festivals, built with ASP.NET 
 
 ## Tech Stack
 
-- **Backend:** ASP.NET Core 10, C#
-- **Frontend:** Blazor WebAssembly, C#
-- **Communication:** REST API, JSON
+- **Backend:** ASP.NET Core 10
+- **Frontend:** Blazor WebAssembly
+- **Communication:** REST API
 
 ## Features
 
@@ -19,7 +19,7 @@ A web application for reserving tickets for music festivals, built with ASP.NET 
 - .Net 10 SDK
 - Backend available at `http://localhost:5292`
 - App available at `http://localhost:5161`
-- 
+
 > Both terminals must be running at the same time.
 
 ## API Endpoints
